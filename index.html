@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> 预测性维护 5-Agent Demo</title>
+  <style>
+    :root {
+      --page: #eef4f6;
+      --panel: #ffffff;
+      --ink: #141c24;
+      --muted: #607083;
+      --line: #d7e0e8;
+      --accent: #0f766e;
+      --accent-strong: #0b5f59;
+      --accent-soft: #e2f3ef;
+      --danger: #b42318;
+      --warn: #b54708;
+      --ok: #15803d;
+      --shadow: 0 16px 38px rgba(29, 45, 57, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #e6f1f2 0, rgba(238, 244, 246, 0) 330px), var(--page);
+      color: var(--ink);
+      font-family: Inter, "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    }
+
+    .shell {
+      width: min(1220px, calc(100vw - 32px));
+      margin: 28px auto 36px;
+    }
+
+    .hero, .toolbar, .summary, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 26px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .eyebrow, .label {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 10px; font-size: 31px; line-height: 1.15; letter-spacing: 0; }
+    h2 { margin-bottom: 12px; font-size: 16px; }
+
+    .subtitle {
+      margin-bottom: 0;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .links a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 14px;
+      align-items: end;
+      margin-top: 16px;
+      padding: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    select, button {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    select {
+      width: 100%;
+      padding: 0 12px;
+      background: #fff;
+    }
+
+    button {
+      padding: 0 16px;
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    button:hover { background: var(--accent-strong); }
+    button:disabled { cursor: wait; opacity: 0.72; }
+    button.secondary { background: #475569; border-color: #475569; }
+    button.secondary:hover { background: #334155; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .summary > div { padding: 18px; background: #fff; }
+    .summary strong { display: block; min-height: 28px; font-size: 20px; overflow-wrap: anywhere; }
+
+    .panel {
+      margin-top: 16px;
+      padding: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(330px, 0.9fr) minmax(480px, 1.1fr);
+      gap: 16px;
+    }
+
+    .trace {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      border-left: 4px solid var(--accent);
+      padding: 12px;
+      background: #f8fafb;
+      border-radius: 6px;
+    }
+
+    .step header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .step strong { display: block; }
+    .step small { color: var(--muted); font-weight: 800; }
+    .step p { margin-bottom: 10px; color: #314253; line-height: 1.55; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #344054;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .normal { color: var(--ok); }
+    .warning { color: var(--warn); }
+    .critical { color: var(--danger); }
+
+    pre, textarea {
+      margin: 0;
+      width: 100%;
+      border: 1px solid #e7edf2;
+      border-radius: 6px;
+      background: #f8fafb;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    pre {
+      max-height: 430px;
+      overflow: auto;
+      padding: 12px;
+    }
+
+    textarea {
+      min-height: 210px;
+      resize: vertical;
+      padding: 12px;
+    }
+
+    #message {
+      min-height: 20px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .toolbar, .summary, .grid { grid-template-columns: 1fr; }
+      .links { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Agentic Factory Demo / 多智能体工厂运维</p>
+        <h1> 预测性维护 5-Agent 演示</h1>
+        <p class="subtitle">
+          模仿 microsoft/agentic-factory-hack 的智能工厂链路，用本地 JSON + Chroma RAG + 豆包 LLM 串联异常识别、故障诊断、维修计划、排程和备件检查。
+        </p>
+      </div>
+      <div class="links">
+        <a href="/docs" target="_blank" rel="noreferrer">Swagger</a>
+        <a href="/health" target="_blank" rel="noreferrer">Health</a>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <label for="scenarioSelect">演示场景</label>
+        <select id="scenarioSelect"></select>
+      </div>
+      <button id="runScenario">运行场景</button>
+      <button id="runCustom" class="secondary">运行自定义 JSON</button>
+    </section>
+
+    <section class="summary">
+      <div>
+        <span class="label">风险等级</span>
+        <strong id="severity" class="normal">ready</strong>
+      </div>
+      <div>
+        <span class="label">设备</span>
+        <strong id="machineName">-</strong>
+      </div>
+      <div>
+        <span class="label">工单</span>
+        <strong id="ticket">-</strong>
+      </div>
+      <div>
+        <span class="label">备件状态</span>
+        <strong id="partsStatus">-</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>管理摘要</h2>
+      <p id="executiveSummary">请选择一个场景运行。面试展示时可以从 warning 到工单、排程、备件缺口一路讲下来。</p>
+      <div id="message">正在连接本地 API...</div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>输入遥测 JSON</h2>
+        <textarea id="payload" spellcheck="false"></textarea>
+      </article>
+      <article class="panel">
+        <h2>5 Agent 执行轨迹</h2>
+        <div id="trace" class="trace"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>完整返回 JSON</h2>
+      <pre id="raw">{}</pre>
+    </section>
+  </main>
+
+  <script>
+    const agentNames = {
+      anomaly_detection: "1. 异常识别 Agent",
+      fault_diagnosis: "2. 故障诊断 Agent",
+      repair_planner: "3. 维修计划 Agent",
+      maintenance_scheduler: "4. 排程 Agent",
+      parts_checker: "5. 备件检查 Agent",
+    };
+
+    const scenarioSelect = document.querySelector("#scenarioSelect");
+    const payload = document.querySelector("#payload");
+    const trace = document.querySelector("#trace");
+    const raw = document.querySelector("#raw");
+    const message = document.querySelector("#message");
+    let scenarios = [];
+
+    function setMessage(text) {
+      message.textContent = text;
+    }
+
+    function selectedScenario() {
+      return scenarios.find(item => item.id === scenarioSelect.value);
+    }
+
+    function syncPayload() {
+      const scenario = selectedScenario();
+      if (!scenario) return;
+      payload.value = JSON.stringify({
+        machineId: scenario.machineId,
+        readings: scenario.readings,
+      }, null, 2);
+    }
+
+    function renderStep(step) {
+      const name = agentNames[step.agent] || step.agent;
+      return `
+        <div class="step">
+          <header>
+            <div>
+              <strong>${name}</strong>
+              <small>${step.role}</small>
+            </div>
+            <span class="badge">${step.status}</span>
+          </header>
+          <p>${step.summary || ""}</p>
+          <pre>${JSON.stringify(step.output || {}, null, 2)}</pre>
+        </div>
+      `;
+    }
+
+    function render(result) {
+      raw.textContent = JSON.stringify(result, null, 2);
+      const severity = document.querySelector("#severity");
+      severity.textContent = result.pipelineStatus || "-";
+      severity.className = result.pipelineStatus || "";
+      document.querySelector("#machineName").textContent = result.alert?.machineName || result.machineId || "-";
+      document.querySelector("#ticket").textContent = result.workOrder?.workOrderId || "-";
+      document.querySelector("#partsStatus").textContent = result.partsCheck?.purchaseOrderRequired ? "需采购/调拨" : "库存满足";
+
+      const diagnosis = result.diagnosis?.summary || "设备正常，无需维修。";
+      const schedule = result.schedule?.recommendedStart ? `建议窗口：${result.schedule.recommendedStart}` : "";
+      const parts = result.partsCheck?.recommendation || "";
+      document.querySelector("#executiveSummary").textContent = [diagnosis, schedule, parts].filter(Boolean).join(" ");
+
+      trace.innerHTML = (result.agentSteps || []).map(renderStep).join("");
+    }
+
+    async function loadScenarios() {
+      const response = await fetch("/scenarios");
+      if (!response.ok) throw new Error(`GET /scenarios ${response.status}`);
+      scenarios = await response.json();
+      scenarioSelect.innerHTML = scenarios
+        .map(item => `<option value="${item.id}">${item.label} / ${item.machineId}</option>`)
+        .join("");
+      syncPayload();
+      setMessage("本地 API 已连接，可以运行五 Agent 工作流。");
+    }
+
+    async function runScenario() {
+      const id = scenarioSelect.value;
+      setMessage("五 Agent 工作流运行中...");
+      const response = await fetch(`/workflow/run-scenario/${id}`, { method: "POST" });
+      if (!response.ok) throw new Error(`POST /workflow/run-scenario/${id} ${response.status}`);
+      const result = await response.json();
+      render(result);
+      setMessage("场景运行完成。");
+    }
+
+    async function runCustom() {
+      setMessage("自定义遥测分析中...");
+      const body = JSON.parse(payload.value);
+      const response = await fetch("/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        const text = await response.text();
+        throw new Error(`POST /analyze ${response.status}: ${text}`);
+      }
+      const result = await response.json();
+      render(result);
+      setMessage("自定义分析完成。");
+    }
+
+    scenarioSelect.addEventListener("change", syncPayload);
+    document.querySelector("#runScenario").addEventListener("click", () => runScenario().catch(err => setMessage(err.message)));
+    document.querySelector("#runCustom").addEventListener("click", () => runCustom().catch(err => setMessage(err.message)));
+
+    loadScenarios().then(runScenario).catch(err => setMessage(`连接失败：${err.message}`));
+  </script>
+</body>
+</html>

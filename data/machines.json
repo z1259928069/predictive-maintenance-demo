@@ -1,0 +1,42 @@
+[
+  {
+    "machineId": "machine-001",
+    "name": "硫化压机 #1",
+    "machineType": "tire_curing_press",
+    "location": "车间A-1",
+    "installDate": "2021-03-15",
+    "status": "running"
+  },
+  {
+    "machineId": "machine-002",
+    "name": "胎面挤出机",
+    "machineType": "tread_extruder",
+    "location": "车间A-2",
+    "installDate": "2020-07-20",
+    "status": "running"
+  },
+  {
+    "machineId": "machine-003",
+    "name": "密炼机 #1",
+    "machineType": "internal_mixer",
+    "location": "车间B-1",
+    "installDate": "2019-11-10",
+    "status": "running"
+  },
+  {
+    "machineId": "machine-004",
+    "name": "成型机 #2",
+    "machineType": "tire_building_machine",
+    "location": "车间B-2",
+    "installDate": "2022-01-05",
+    "status": "running"
+  },
+  {
+    "machineId": "machine-005",
+    "name": "X射线检测仪",
+    "machineType": "xray_inspection",
+    "location": "车间C-1",
+    "installDate": "2023-06-18",
+    "status": "running"
+  }
+]

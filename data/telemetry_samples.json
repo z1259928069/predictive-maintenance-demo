@@ -1,0 +1,41 @@
+[
+  {
+    "machineId": "machine-001",
+    "timestamp": "2026-05-21T10:30:00",
+    "readings": [
+      {"metric": "curing_temperature", "value": 179.2},
+      {"metric": "cycle_time", "value": 14.5},
+      {"metric": "pressure", "value": 17.8}
+    ]
+  },
+  {
+    "machineId": "machine-002",
+    "timestamp": "2026-05-21T10:31:00",
+    "readings": [
+      {"metric": "extrusion_speed", "value": 9.5},
+      {"metric": "motor_temperature", "value": 68.0}
+    ]
+  },
+  {
+    "machineId": "machine-003",
+    "timestamp": "2026-05-21T10:32:00",
+    "readings": [
+      {"metric": "rotor_speed", "value": 67.0},
+      {"metric": "mixing_temperature", "value": 148.0}
+    ]
+  },
+  {
+    "machineId": "machine-004",
+    "timestamp": "2026-05-21T10:33:00",
+    "readings": [
+      {"metric": "drum_speed", "value": 97.0}
+    ]
+  },
+  {
+    "machineId": "machine-005",
+    "timestamp": "2026-05-21T10:34:00",
+    "readings": [
+      {"metric": "defect_rate", "value": 4.2}
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "partId": "temperature_sensor",
+    "name": "温度传感器",
+    "stock": 3,
+    "reorderPoint": 2,
+    "leadTimeDays": 2,
+    "supplier": "NIO MRO Hub"
+  },
+  {
+    "partId": "heating_element",
+    "name": "硫化加热元件",
+    "stock": 0,
+    "reorderPoint": 1,
+    "leadTimeDays": 5,
+    "supplier": "Hefei Thermal Parts"
+  },
+  {
+    "partId": "timer_relay",
+    "name": "时间继电器",
+    "stock": 4,
+    "reorderPoint": 2,
+    "leadTimeDays": 1,
+    "supplier": "NIO MRO Hub"
+  },
+  {
+    "partId": "pneumatic_valve",
+    "name": "气动阀",
+    "stock": 2,
+    "reorderPoint": 2,
+    "leadTimeDays": 3,
+    "supplier": "NIO MRO Hub"
+  },
+  {
+    "partId": "pressure_sensor",
+    "name": "压力传感器",
+    "stock": 2,
+    "reorderPoint": 1,
+    "leadTimeDays": 2,
+    "supplier": "NIO MRO Hub"
+  },
+  {
+    "partId": "hydraulic_seal",
+    "name": "液压密封件",
+    "stock": 1,
+    "reorderPoint": 2,
+    "leadTimeDays": 4,
+    "supplier": "Hydraulic Partner"
+  },
+  {
+    "partId": "cooling_fan",
+    "name": "冷却风扇",
+    "stock": 2,
+    "reorderPoint": 1,
+    "leadTimeDays": 2,
+    "supplier": "NIO MRO Hub"
+  },
+  {
+    "partId": "motor_bearing",
+    "name": "电机轴承",
+    "stock": 0,
+    "reorderPoint": 1,
+    "leadTimeDays": 6,
+    "supplier": "Bearing Partner"
+  },
+  {
+    "partId": "vfd_control_board",
+    "name": "变频控制板",
+    "stock": 1,
+    "reorderPoint": 1,
+    "leadTimeDays": 8,
+    "supplier": "Automation Supplier"
+  },
+  {
+    "partId": "speed_sensor",
+    "name": "速度传感器",
+    "stock": 2,
+    "reorderPoint": 1,
+    "leadTimeDays": 3,
+    "supplier": "NIO MRO Hub"
+  },
+  {
+    "partId": "encoder",
+    "name": "编码器",
+    "stock": 1,
+    "reorderPoint": 1,
+    "leadTimeDays": 4,
+    "supplier": "Automation Supplier"
+  },
+  {
+    "partId": "cooling_water_valve",
+    "name": "冷却水阀",
+    "stock": 0,
+    "reorderPoint": 1,
+    "leadTimeDays": 5,
+    "supplier": "Utilities Supplier"
+  },
+  {
+    "partId": "servo_motor",
+    "name": "伺服电机",
+    "stock": 1,
+    "reorderPoint": 1,
+    "leadTimeDays": 7,
+    "supplier": "Motion Supplier"
+  },
+  {
+    "partId": "xray_tube",
+    "name": "X射线管",
+    "stock": 0,
+    "reorderPoint": 1,
+    "leadTimeDays": 14,
+    "supplier": "Inspection Supplier"
+  },
+  {
+    "partId": "detector_panel",
+    "name": "探测器面板",
+    "stock": 1,
+    "reorderPoint": 1,
+    "leadTimeDays": 10,
+    "supplier": "Inspection Supplier"
+  }
+]

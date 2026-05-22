@@ -1,0 +1,83 @@
+[
+  {
+    "machineType": "tire_curing_press",
+    "metric": "curing_temperature",
+    "unit": "°C",
+    "normalMin": 160,
+    "normalMax": 178,
+    "warningThreshold": 178,
+    "criticalThreshold": 182
+  },
+  {
+    "machineType": "tire_curing_press",
+    "metric": "cycle_time",
+    "unit": "min",
+    "normalMin": 12,
+    "normalMax": 15,
+    "warningThreshold": 16,
+    "criticalThreshold": 18
+  },
+  {
+    "machineType": "tire_curing_press",
+    "metric": "pressure",
+    "unit": "bar",
+    "normalMin": 14,
+    "normalMax": 18,
+    "warningThreshold": 19,
+    "criticalThreshold": 21
+  },
+  {
+    "machineType": "tread_extruder",
+    "metric": "extrusion_speed",
+    "unit": "m/min",
+    "normalMin": 5,
+    "normalMax": 12,
+    "warningThreshold": 13,
+    "criticalThreshold": 15
+  },
+  {
+    "machineType": "tread_extruder",
+    "metric": "motor_temperature",
+    "unit": "°C",
+    "normalMin": 40,
+    "normalMax": 75,
+    "warningThreshold": 78,
+    "criticalThreshold": 85
+  },
+  {
+    "machineType": "internal_mixer",
+    "metric": "rotor_speed",
+    "unit": "rpm",
+    "normalMin": 20,
+    "normalMax": 60,
+    "warningThreshold": 65,
+    "criticalThreshold": 70
+  },
+  {
+    "machineType": "internal_mixer",
+    "metric": "mixing_temperature",
+    "unit": "°C",
+    "normalMin": 100,
+    "normalMax": 140,
+    "warningThreshold": 145,
+    "criticalThreshold": 155
+  },
+  {
+    "machineType": "tire_building_machine",
+    "metric": "drum_speed",
+    "unit": "rpm",
+    "normalMin": 30,
+    "normalMax": 80,
+    "warningThreshold": 85,
+    "criticalThreshold": 95
+  },
+  {
+    "machineType": "xray_inspection",
+    "metric": "defect_rate",
+    "unit": "%",
+    "normalMin": 0,
+    "normalMax": 2,
+    "warningThreshold": 3,
+    "criticalThreshold": 5
+  }
+]
